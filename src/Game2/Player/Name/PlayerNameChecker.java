@@ -1,9 +1,10 @@
-package Game2.Player;
+package Game2.Player.Name;
 
-import java.util.Scanner;
+import Game2.Player.UI.ConsolePlayerExceptionsUI;
 
-public class CheckPlayerName {
-    private boolean nameCorrect;
+public class PlayerNameChecker {
+    final ConsolePlayerExceptionsUI consolePlayerExceptionsUI;
+    private final boolean nameCorrect;
     final private boolean notCorrect = false;
     final private boolean correct = true;
 
@@ -11,13 +12,16 @@ public class CheckPlayerName {
         return nameCorrect;
     }
 
-    public CheckPlayerName(String name){
-        ConsolePlayerExceptionsUI consolePlayerExceptionsUI = new ConsolePlayerExceptionsUI();
+    public PlayerNameChecker(String name, ConsolePlayerExceptionsUI consolePlayerExceptionsUI){
+        this.consolePlayerExceptionsUI = consolePlayerExceptionsUI;
         if(name.isEmpty()){
             consolePlayerExceptionsUI.showNameExEmpty();
             nameCorrect = notCorrect;
         } else if(name.length() > 15){
             consolePlayerExceptionsUI.showNameExTooLong();
+            nameCorrect = notCorrect;
+        } else if(name.matches("\\d+")) {
+            consolePlayerExceptionsUI.showNameExNotString();
             nameCorrect = notCorrect;
         } else {
             nameCorrect = correct;

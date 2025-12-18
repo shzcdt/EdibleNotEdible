@@ -1,4 +1,4 @@
-package Game2.Player;
+package Game2.Player.UI;
 
 import Game2.Interfaces.PlayerExceptionsUI;
 
@@ -22,5 +22,10 @@ public class ConsolePlayerExceptionsUI implements PlayerExceptionsUI {
     @Override
     public void showNameExTooLong(){
         System.out.println("Name too long (max 15 letters)");
+    }
+
+    @Override
+    public void showNameExNotString(){
+        System.out.println("Write wrong Name");
     }
 }

@@ -1,55 +1,25 @@
-package Game2;
+package Game2.Player;
+
+import Game2.Player.Health.PlayerHealthCreator;
+import Game2.Player.Name.PlayerNameCreator;
+import Game2.Player.UI.ConsolePlayerExceptionsUI;
+import Game2.Player.UI.ConsoleSystemUI;
 
 import java.util.Scanner;
 
 public class PlayerFactory {
-    private final Scanner scanner;
+    private final Player player;
 
-    public PlayerFactory(Scanner scanner) {
-        this.scanner = scanner;
+    public Player getPlayer() {
+        return player;
     }
 
-    public Player createPlayer() {
-        String name = checkName();
-        int health = checkHealth();
-        return new Player(name, health);
-    }
+    public PlayerFactory(Scanner scanner, ConsoleSystemUI consoleSystemUI, ConsolePlayerExceptionsUI consolePlayerExceptionsUI) {
+        PlayerNameCreator playerNameCreator = new PlayerNameCreator(scanner, consoleSystemUI, consolePlayerExceptionsUI);
+        PlayerHealthCreator playerHealthCreator = new PlayerHealthCreator(scanner, consoleSystemUI, consolePlayerExceptionsUI);
 
-    public String checkName() {
-        while (true) {
-            System.out.println("Write a Player name (max 15 chars): ");
-            String name = scanner.nextLine().trim();
-
-            if (name.isEmpty()) {
-                System.out.println("Name cannot be Empty");
-            } else if (name.length() > 15) {
-                System.out.println("Name too long (max 15 letters)");
-            } else {
-                return name;
-            }
-        }
-
-    }
-
-    public int checkHealth() {
-        while (true) {
-            System.out.println("Write a Player health (1-100): ");
-            if (!scanner.hasNextInt()) {
-                System.out.println("Please enter the number");
-                scanner.next();
-                continue;
-            }
-
-            int health = scanner.nextInt();
-            scanner.nextLine();
-
-            if (health <= 0) {
-                System.out.println("Health cannot be 0 and less of 0");
-            } else if (health > 100) {
-                System.out.println("Health too big (max 100)");
-            } else {
-                return health;
-            }
-        }
+        String name = playerNameCreator.getName();
+        int health = playerHealthCreator.getHealth();
+        player = new Player(name, health);
     }
 }

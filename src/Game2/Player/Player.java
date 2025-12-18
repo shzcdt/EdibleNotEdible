@@ -1,4 +1,4 @@
-package Game2;
+package Game2.Player;
 
 public class Player {
     private final String name;

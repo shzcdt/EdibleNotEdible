@@ -1,6 +1,7 @@
-package Game2;
+package Game2.Game.UI;
 
 import Game2.Interfaces.GameUI;
+import Game2.Item.Item;
 import Game2.Player.Player;
 
 import java.util.Scanner;
@@ -31,7 +32,7 @@ public class ConsoleGameUI implements GameUI {
 
     @Override
     public boolean askQuestions(Item item){
-        System.out.println("\nСлово: " + item.getName());
+        System.out.println("\nСлово: " + item.name());
         System.out.print("Это съедобное? (y/n)");
 
         while(true) {
@@ -49,7 +50,7 @@ public class ConsoleGameUI implements GameUI {
     @Override
     public void showWrongAnswer(Item item, Player player){
         System.out.println("===========================");
-        System.out.println("Правильный ответ: " + item.getName() + ": " + (item.isEdible() ? "Съедобное" : "Несъедобное"));
+        System.out.println("Правильный ответ: " + item.name() + ": " + (item.isEdible() ? "Съедобное" : "Несъедобное"));
         System.out.println("Здоровье " + player.getName() + ": " + player.getHealth());
         System.out.println("===========================");
     }
@@ -57,7 +58,7 @@ public class ConsoleGameUI implements GameUI {
     @Override
     public void showGameOver(int score, int rounds, Player player){
         System.out.println("===========================");
-        System.out.println("Мои поздравления: " + (player.isAlive() ? "Вы прошли игру и набрали: " + score + " очков!" + "Также прошел: " + rounds + " раундов!" : "Ты проебал хахахаха фига ты лалка и набрал: " + score + " очков." + "Пройдя всего: " + rounds + " раундов."));
+        System.out.println("Мои поздравления: " + (player.isAlive() ? "Вы прошли игру и набрали: " + score + " очков!" + "Также прошел: " + rounds + " раундов!" : "Ты проебал хахахаха фига ты лалка и набрал: " + score + " очков." + "Пройдя всего: " + (rounds - 1) + " раундов."));
         System.out.println("===========================");
         scanner.nextLine();
     }

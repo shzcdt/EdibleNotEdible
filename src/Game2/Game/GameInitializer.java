@@ -1,8 +1,4 @@
-package Game2;
-
-import Game2.Interfaces.GameUI;
-
-import java.util.Scanner;
+package Game2.Game;
 
 public class GameInitializer {
     final GamePartFactory gamePartFactory;

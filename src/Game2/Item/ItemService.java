@@ -1,9 +1,9 @@
-package Game2;
+package Game2.Item;
 
 import java.util.List;
 import java.util.Random;
 
-public class ItemService implements WordProvider {
+public class ItemService{
     private final List<Item> itemPool;
     private final Random random;
 
@@ -20,7 +20,6 @@ public class ItemService implements WordProvider {
         }
     }
 
-    @Override
     public Item getRandomWord() {
         return itemPool.get(random.nextInt(itemPool.size()));
     }

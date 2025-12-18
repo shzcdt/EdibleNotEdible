@@ -1,6 +1,6 @@
 package Game2.Enums;
 
-public enum WordDictionary {
+public enum ItemDictionary {
     APPLE("Apple", 50, true),
     CARROT("Carrot", 30, true),
     STONE("Stone", 20, false),
@@ -13,7 +13,7 @@ public enum WordDictionary {
     private final int nutritionalValue;
     private final boolean edible;
 
-    WordDictionary(String name, int nutritionalValue, boolean edible) {
+    ItemDictionary(String name, int nutritionalValue, boolean edible) {
         this.name = name;
         this.nutritionalValue = nutritionalValue;
         this.edible = edible;

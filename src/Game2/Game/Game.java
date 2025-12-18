@@ -1,6 +1,8 @@
-package Game2;
+package Game2.Game;
 
 import Game2.Interfaces.GameUI;
+import Game2.Item.Item;
+import Game2.Item.ItemService;
 import Game2.Player.Player;
 
 public class Game {
@@ -39,11 +41,11 @@ public class Game {
 
     private void processRoundResults(boolean isCorrect, Item item) {
         if (isCorrect) {
-            score += item.getNutritionalValue();
+            score += item.nutritionalValue();
             gameUI.showWrongAnswer(item, player);
         } else {
             if (!item.isEdible()) {
-                player.takeDamage(item.getNutritionalValue());
+                player.takeDamage(item.nutritionalValue());
             }
             gameUI.showWrongAnswer(item, player);
         }
